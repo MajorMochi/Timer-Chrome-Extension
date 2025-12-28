@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "5-Minute Tracker",
+  "version": "1.0",
+  "description": "A 5-minute timer that tracks session counts and long-term history.",
+  "permissions": [
+    "storage",
+    "alarms",
+    "notifications",
+    "offscreen"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "48": "icons/icon48.png"
+    }
+  },
+  "icons":{
+    "48": "icons/icon48.png"
+  },
+  
+  "background": {
+    "service_worker": "background.js"
+  }
+}

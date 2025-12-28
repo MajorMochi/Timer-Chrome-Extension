@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>5 Minute Focus</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  
+  <div id="timer-view" class="container">
+    <h1>FOCUS TIMER</h1>
+    
+    <div id="timer-display">
+      <span id="minus-btn" class="adjust-text" title="-10 Seconds">-10</span>
+      <span id="time-text">05:00</span>
+      <span id="plus-btn" class="adjust-text" title="+10 Seconds">+10</span>
+    </div>
+    
+    <div class="stats">
+      Sessions completed: <span id="session-count">0</span>
+    </div>
+    
+    <div class="controls">
+      <button id="start-btn">START FOCUS</button>
+      
+      <div id="active-btn-group" class="hidden">
+        <button id="pause-btn">PAUSE</button>
+        <button id="resume-btn" class="hidden">RESUME</button>
+        <button id="stop-btn">STOP</button>
+      </div>
+    </div>
+
+    <div class="footer-links">
+      <button id="to-history-btn">View History &rarr;</button>
+      <button id="reset-session-btn">Reset Counter</button>
+    </div>
+  </div>
+
+  <div id="history-view" class="container hidden">
+    <div class="header-row">
+      <div id="back-arrow">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="19" y1="12" x2="5" y2="12"></line>
+          <polyline points="12 19 5 12 12 5"></polyline>
+        </svg>
+      </div>
+      <h2>History Log</h2>
+    </div>
+
+    <ul id="history-list">
+      </ul>
+
+    <button id="clear-history">Clear All Data</button>
+  </div>
+  
+  <script src="popup.js"></script>
+</body>
+</html>

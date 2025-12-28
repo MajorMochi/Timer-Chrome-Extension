@@ -1,0 +1,220 @@
+/* 1. Global Reset & Fonts */
+body {
+  margin: 0;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: #050505;
+  color: #ffffff;
+}
+
+.container {
+  width: 300px;
+  height: 400px; /* Fixed height to prevent layout jumps */
+  padding: 24px;
+  box-sizing: border-box;
+  background-color: #0b0c15;
+  text-align: center;
+  position: relative;
+}
+
+/* 2. Typography */
+h1 {
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #a0aec0;
+  margin-top: 0;
+  margin-bottom: 24px;
+}
+
+/* 3. Timer Display */
+#timer-display {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  
+  /* EQUAL SPACING MAGIC: 
+     Side padding (20px) matches the gap (20px).
+     This places the buttons exactly in the middle of the empty space. */
+  padding: 20px 20px; 
+  gap: 20px; 
+  
+  font-family: 'Courier New', Courier, monospace;
+  color: #ffffff;
+  background: linear-gradient(145deg, #13151f, #0d0e14);
+  border-radius: 12px;
+  border: 1px solid #2d3748;
+  box-shadow: 0 0 15px rgba(59, 130, 246, 0.1);
+  margin-bottom: 24px;
+}
+
+/* The actual numbers (05:00) */
+#time-text {
+  font-size: 56px;
+  font-weight: 700;
+  
+  /* Fix vertical alignment */
+  line-height: 1;      /* Removes invisible space above/below numbers */
+  margin-top: -4px;    /* Slight visual correction to sit perfectly center */
+}
+
+/* The +10 / -10 text */
+.adjust-text {
+  font-size: 12px;
+  font-weight: 600;
+  color: #4a5568;
+  cursor: pointer;
+  user-select: none;
+  font-family: 'Inter', sans-serif;
+  transition: all 0.2s ease;
+  
+  /* Visual Lift: 
+     Small text next to big text often looks "low". 
+     This pulls it up slightly to align with the center of the numbers. */
+  position: relative;
+  top: -2px; 
+}
+
+.adjust-text:hover {
+  color: #60a5fa;
+  transform: scale(1.1);
+}
+
+/* 4. Stats */
+.stats {
+  color: #718096;
+  font-size: 13px;
+  margin-bottom: 15px;
+}
+#session-count {
+  color: #60a5fa;
+  font-weight: bold;
+}
+
+/* 5. Buttons - Global Styles */
+button {
+  cursor: pointer;
+  border: none;
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: 8px;
+  transition: all 0.2s ease;
+  padding: 15px;
+}
+
+/* Start Button */
+#start-btn {
+  background-color: #2563eb;
+  color: white;
+  width: 100%;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+}
+#start-btn:hover { background-color: #3b82f6; }
+
+/* Active Button Group (Pause/Resume/Stop) */
+#active-btn-group {
+  display: flex;
+  gap: 10px;
+  width: 100%;
+}
+
+#pause-btn {
+  background-color: #d69e2e; /* Amber */
+  color: white;
+  flex: 1; /* Equal width */
+}
+#pause-btn:hover { background-color: #b7791f; }
+
+#resume-btn {
+  background-color: #2563eb; /* Blue */
+  color: white;
+  flex: 1;
+}
+#resume-btn:hover { background-color: #1d4ed8; }
+
+#stop-btn {
+  background-color: #e53e3e; /* Red */
+  color: white;
+  flex: 1;
+}
+#stop-btn:hover { background-color: #c53030; }
+
+/* Footer Links */
+.footer-links {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 20px;
+  padding-top: 15px;
+  border-top: 1px solid #1f2a40;
+}
+
+#to-history-btn, #reset-session-btn {
+  background: none;
+  color: #718096;
+  font-size: 12px;
+  padding: 5px;
+  text-decoration: none;
+}
+#to-history-btn:hover, #reset-session-btn:hover { color: #60a5fa; }
+
+/* 6. HISTORY VIEW STYLES */
+.header-row {
+  display: flex;
+  align-items: center;
+  margin-bottom: 20px;
+  border-bottom: 1px solid #1f2a40;
+  padding-bottom: 15px;
+}
+
+.header-row h2 {
+  margin: 0;
+  font-size: 18px;
+  color: #fff;
+  flex-grow: 1;
+  text-align: center;
+  padding-right: 24px;
+}
+
+#back-arrow {
+  cursor: pointer;
+  color: #60a5fa;
+  transition: transform 0.2s;
+  display: flex;
+  align-items: center;
+}
+
+#back-arrow:hover {
+  transform: translateX(-3px);
+  color: #fff;
+}
+
+#history-list {
+  list-style: none;
+  padding: 0;
+  height: 240px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #2d3748 transparent;
+}
+
+#history-list li {
+  display: flex;
+  justify-content: space-between;
+  padding: 12px 0;
+  border-bottom: 1px solid #171923;
+  color: #cbd5e0;
+  font-size: 13px;
+}
+
+#clear-history {
+  background-color: #2d3748;
+  color: #cbd5e0;
+  width: 100%;
+  padding: 10px;
+  margin-top: 10px;
+  font-size: 12px;
+}
+#clear-history:hover { background-color: #ef4444; color: white; }
+
+/* Utility */
+.hidden { display: none !important; }
